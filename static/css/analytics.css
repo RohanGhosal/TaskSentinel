@@ -1,0 +1,16 @@
+.metrics {max-width:1040px;margin:28px auto 64px}
+.metrics header,.metrics .axis {display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.metrics header>div:first-child {margin-right:auto}
+.metrics h1,.metrics h2 {font-weight:600;letter-spacing:-.03em;margin:0 0 10px}
+.metrics h2 {font-size:21px}
+.metrics .numbers {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.metrics .numbers div,.metrics article {border:1px solid #8799ad55;border-radius:12px;padding:20px}
+.metrics .numbers strong {display:block;font-size:30px;margin-top:8px}
+.metrics article {margin-bottom:32px}
+.metrics article i {display:inline-block;background:#10877d;width:11px;height:11px;border-radius:3px}
+.metrics article i.failed {background:#db6246}
+.metrics svg {width:100%;display:block;margin-top:22px}
+.metrics .axis {font-size:12px}
+.metrics summary {cursor:pointer;display:list-item;font-weight:600;margin:15px 0}
+.metrics td:first-child {overflow-wrap:anywhere;min-width:160px}
+@media(max-width:700px){.metrics .numbers{grid-template-columns:repeat(2,1fr)}.metrics .numbers div{padding:12px}}

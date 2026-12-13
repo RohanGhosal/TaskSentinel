@@ -1,0 +1,41 @@
+# SITE_ROOT = "https://my-monitoring-project.com"
+# PING_ENDPOINT = "https://my-monitoring-project.com/ping/"
+# SITE_NAME = "My Monitoring Project"
+
+# Uncomment to use Postgres:
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'your-database-name-here',
+#         'USER': 'your-database-user-here',
+#         'PASSWORD': 'your-database-password-here',
+#         'TEST': {'CHARSET': 'UTF8'}
+#     }
+# }
+
+# Uncomment to use MySQL:
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'your-database-name-here',
+#         'USER': 'your-database-user-here',
+#         'PASSWORD': 'your-database-password-here',
+#         'TEST': {'CHARSET': 'UTF8'}
+#     }
+# }
+
+# Email
+# DEFAULT_FROM_EMAIL = "noreply@my-monitoring-project.com"
+# MAILERS = {
+#     "default": {
+#         "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+#         "OPTIONS": {
+#             "host": "your-smtp-server-here.com",
+#             "username": "username",
+#             "password": "password",
+#             "port": 587,
+#             "use_tls": True,
+#             "use_ssl": False,
+#         },
+#     },
+# }
