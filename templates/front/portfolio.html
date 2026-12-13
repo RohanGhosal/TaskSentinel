@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskSentinel | Task analytics</title>
+<style>
+{{ css|safe }}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#152f47;font:15px/1.5 system-ui,sans-serif}
+nav{background:#102d43;color:white}
+nav>div{display:flex;align-items:center;max-width:1040px;margin:auto;gap:10px;padding:18px 0}
+nav b{font-size:20px;letter-spacing:-.6px}
+nav a{color:white;margin-left:auto;text-decoration:none;font-size:14px}
+nav svg{width:32px}
+main,nav,footer{padding:0 5%}
+.metrics header h1{font-size:clamp(27px,4vw,36px);line-height:1.1}
+.metrics header p,.metrics article p,small,footer{color:#516478}
+.metrics header p{margin:0;font-size:14px}
+.metrics .numbers div,.metrics article,.table-responsive{background:white;box-shadow:0 3px 10px #17314d05}
+.metrics .numbers div{font-size:14px;color:#485f75}
+.metrics .numbers strong{color:#152f47;font-variant-numeric:tabular-nums}
+.metrics .numbers div:nth-child(2) strong{color:#087369}
+.metrics .numbers div:nth-child(3) strong{color:#bb4229}
+.metrics .numbers div:last-child strong{color:#926013}
+.metrics .table-responsive{overflow:auto;border:1px solid #8799ad55;border-radius:12px}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:14px;border-bottom:1px solid #e3e9ef;white-space:nowrap}
+th{background:#e9f0f5;font-size:13px}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+td:first-child{font-weight:600}
+small{display:inline-block;font-weight:400;line-height:1.5}
+tr:last-child td{border:0}
+.metrics details{overflow:auto}
+.metrics details summary{color:#0a6965}
+.picker{display:flex;gap:2px;background:#e4ebf2;padding:4px;border-radius:10px}
+header a{font-weight:600;color:#304e67;font-size:14px;text-decoration:none;padding:8px 13px;border-radius:7px}
+a[aria-current]{background:white;box-shadow:0 1px 3px #132d4630}
+.download{background:#087369;color:white;padding:12px 16px}
+a:hover{text-decoration:underline}
+.note{color:#4d6176;font-size:14px}
+footer{max-width:1160px;margin:24px auto;font-size:13px}
+footer a{color:#087369}
+@media(max-width:560px){.metrics .numbers div{font-size:13px}.metrics article{padding:14px}header a{padding:8px}.metrics header{gap:8px}.download{padding:12px 10px}th,td{padding:10px}}
+</style>
+</head>
+<body>
+<nav><div>
+<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="#55e1c4" stroke-width="3" stroke-linejoin="round" d="M0 17H7L12 5L19 27L24 17H32"/></svg>
+<b>TaskSentinel</b><a href="https://github.com/RohanGhosal/TaskSentinel">GitHub &#8599;</a>
+</div></nav>
+<main><section class="metrics">
+<header>
+<div><h1>Task analytics</h1><p>Simulated runs &middot; {{ period }}</p></div>
+<div class="picker">
+<a href="{% if archive %}index.html{% else %}?days=7{% endif %}" {% if days == 7 %}aria-current="page"{% endif %}>7 days</a>
+<a href="{% if archive %}month.html{% else %}?days=30{% endif %}" {% if days == 30 %}aria-current="page"{% endif %}>30 days</a>
+</div>
+<a class="download" download href="{% if archive %}TaskSentinel-{{ days }}d.pdf{% else %}?days={{ days }}&amp;format=pdf{% endif %}">Download PDF</a>
+</header>
+{% include "front/metrics.html" %}
+</section></main>
+<footer>TaskSentinel builds on <a href="https://github.com/healthchecks/healthchecks">Healthchecks</a>. <a href="https://github.com/RohanGhosal/TaskSentinel/blob/my-demo/LICENSE">License and credits</a></footer>
+</body>
+</html>

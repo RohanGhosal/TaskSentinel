@@ -7,6 +7,7 @@ services:
     branch: my-demo
     dockerfilePath: ./docker/Dockerfile
     dockerContext: .
+    dockerCommand: gunicorn hc.demo_wsgi:application
     healthCheckPath: /health
     envVars:
       - key: SECRET_KEY
@@ -25,30 +26,9 @@ services:
         value: "10000"
       - key: GUNICORN_DISABLE_LOGGING
         value: "1"
-      - key: DB
-        value: postgres
-      - key: DB_HOST
-        fromDatabase:
-          name: tasksentinel-db
-          property: host
-      - key: DB_PORT
-        fromDatabase:
-          name: tasksentinel-db
-          property: port
-      - key: DB_NAME
-        fromDatabase:
-          name: tasksentinel-db
-          property: database
-      - key: DB_USER
-        fromDatabase:
-          name: tasksentinel-db
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: tasksentinel-db
-          property: password
-databases:
-  - name: tasksentinel-db
-    region: singapore
-    plan: free
-    ipAllowList: []
+  - type: web
+    name: tasksentinel-portfolio
+    runtime: static
+    branch: my-demo
+    buildCommand: test -f portfolio/index.html
+    staticPublishPath: ./portfolio

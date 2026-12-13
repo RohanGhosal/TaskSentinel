@@ -1,0 +1,38 @@
+  <div class="numbers">
+    <div>Success rate<strong>{{ rate }}</strong></div>
+    <div>Successful runs<strong>{{ ok }}</strong></div>
+    <div>Failed runs<strong>{{ failed }}</strong></div>
+    <div>Slow successes<strong>{{ slow }}</strong></div>
+  </div>
+  <article>
+    <h2>Daily completions</h2>
+    <p><i></i> Successful &nbsp; <i class="failed"></i> Failed &nbsp; &middot; &nbsp; Peak {% if ok or failed %}{{ peak }}{% else %}0{% endif %} per day</p>
+    {% if ok or failed %}
+    <svg viewBox="0 0 600 130" role="img" aria-label="Daily completion counts. See daily breakdown below.">
+      <path d="M0 4H600 M0 64H600 M0 124H600" stroke="currentColor" opacity=".16"/>
+      {% for bar in bars %}
+      <g><title>{{ bar.day }} &middot; {{ bar.ok }} successful, {{ bar.failed }} failed</title>
+        <rect x="{{ bar.x }}" y="{{ bar.y }}" width="{{ bar.width }}" height="{{ bar.h }}" fill="#10877d"/>
+        <rect x="{{ bar.x }}" y="{{ bar.top }}" width="{{ bar.width }}" height="{{ bar.f }}" fill="#db6246"/>
+      </g>
+      {% endfor %}
+    </svg>
+    <div class="axis"><span>{{ bars.0.day }}</span><span>{% if archive %}{{ last_day }}{% else %}Today (UTC){% endif %}</span></div>
+    <details><summary>Daily breakdown</summary>
+    <table class="table"><tr><th>Date (UTC)</th><th>Successful</th><th>Failed</th></tr>
+    {% for bar in bars %}<tr><td>{{ bar.day }}</td><td>{{ bar.ok }}</td><td>{{ bar.failed }}</td></tr>{% endfor %}
+    </table></details>
+    {% else %}<p>No completion pings in this period.</p>{% endif %}
+  </article>
+  <h2>Performance by check</h2>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Check</th><th>Successful</th><th>Failed</th><th>Success rate</th><th>Median runtime</th><th>Slow successes</th></tr></thead>
+    <tbody>{% for row in rows %}<tr><td>{{ row.name }}{% if row.latest %}<br><small>Latest slow run &middot; {{ row.latest }}</small>{% endif %}</td>
+    <td>{{ row.ok }}</td><td>{{ row.failed }}</td><td>{{ row.rate }}</td><td>{{ row.duration }}</td><td>{{ row.slow }}</td></tr>
+    {% empty %}<tr><td colspan="6">Add a check to start monitoring.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p>Only retained success and failure pings count. Missed deadlines without a ping are excluded.</p>
+  <details><summary>How are slow runs detected?</summary>
+  <p>Send a start ping and a completion ping to measure runtime. The median includes timed failures.
+  After five timed successes in this period, each new success is compared with up to 20 previous successes for that check.
+  It is flagged if it exceeds their median by more than the largest of 1 second, 50% of the median or 4.5 median absolute deviations.</p></details>

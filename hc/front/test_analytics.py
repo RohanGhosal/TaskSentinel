@@ -62,3 +62,16 @@ class AnalyticsTests(BaseTestCase):
             self.assertNotContains(response, "Private backup")
             self.assertEqual(self.client.get(self.url).status_code, 302)
             self.assertTrue(self.client.get("/demo/?format=pdf").content.startswith(b"%PDF"))
+
+    def test_portfolio_never_reads_project_data(self):
+        from hc.demo_urls import dashboard
+        from django.test import RequestFactory
+
+        for days in (7, 30):
+            with self.assertNumQueries(0):
+                request = RequestFactory().get("/demo/", {"days": days})
+                result = dashboard(request)
+                self.assertContains(result, "46.00s vs")
+                self.assertContains(result, "Simulated runs")
+                request = RequestFactory().get("/demo/", {"days": days, "format": "pdf"})
+                self.assertTrue(dashboard(request).content.startswith(b"%PDF"))

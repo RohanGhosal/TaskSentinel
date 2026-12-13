@@ -45,20 +45,23 @@ def summarize(project, days, sample=False):
     start = end.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=days-1)
     daily = {(start + timedelta(days=i)).date(): [0, 0] for i in range(days)}
     rows = []
-    checks = Check.objects.filter(project=project).order_by("name", "id")
     if sample:
         checks = [Check(pk=i, name=name) for i, name in enumerate(
             ["Backup verification", "Sales report", "Inventory sync"], 1)]
+        stream = sample_events(checks, start, days)
+    else:
+        checks = Check.objects.filter(project=project).order_by("name", "id")
+        stream = Ping.objects.filter(
+            owner__project=project, created__range=(start-MAX_DURATION, end)
+        ).order_by("owner_id", "created", "id").values_list(
+            "owner_id", "kind", "created", "rid"
+        ).iterator()
     by_id = {}
     for check in checks:
         row = dict(name=check.name or "Unnamed check", ok=0, failed=0, slow=0, times=[])
         rows.append(row)
         by_id[check.pk] = row
 
-    events = Ping.objects.filter(
-        owner__project=project, created__range=(start-MAX_DURATION, end)
-    ).order_by("owner_id", "created", "id").values_list("owner_id", "kind", "created", "rid")
-    stream = sample_events(checks, start, days) if sample else events.iterator()
     previous = None
     for owner, kind, at, rid in stream:
         if owner != previous:

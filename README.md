@@ -2,6 +2,12 @@
 
 A Django extension of [Healthchecks](https://github.com/healthchecks/healthchecks) for exploring task reliability and spotting unusually slow jobs. Based on [upstream revision e668112](https://github.com/healthchecks/healthchecks/tree/e668112d968ab10a3c53a79d5bf87fd1b9fe1c05). The original monitoring platform and its contributors are credited in the [BSD license](LICENSE).
 
+## Public demo
+
+[Open the Django demo](https://tasksentinel-pybf.onrender.com/demo/). It generates sample runs in memory and serves the dashboard and PDF reports. The public deployment disables account access and real job monitoring. Follow the local instructions below to use the full application.
+
+The standalone portfolio in `portfolio/` shows a dated snapshot of the same simulated checks. Run `python export_demo.py` in the project environment to regenerate the two pages and matching reports. Neither demo needs a database.
+
 ## What's added
 
 - **Analytics dashboard** with 7-day and 30-day ranges, daily completion charts, and per-check median runtimes.
@@ -575,7 +581,7 @@ MATRIX_ACCESS_TOKEN=[a long string of characters returned by the login call]
 
 To enable PagerDuty [Simple Install Flow](https://developer.pagerduty.com/docs/app-integration-development/events-integration/),
 
-* Register a PagerDuty app at [PagerDuty](https://pagerduty.com/) › Developer Mode › My Apps
+* Register a PagerDuty app at [PagerDuty](https://pagerduty.com/) â€º Developer Mode â€º My Apps
 * In the newly created app, add the "Events Integration" functionality
 * Specify a Redirect URL: `https://your-domain.com/integrations/add_pagerduty/`
 * Copy the displayed app_id value (PXXXXX) and put it in the `PD_APP_ID` environment
@@ -605,11 +611,11 @@ Healthchecks instance in production.
   does not set the `X-Forwarded-For` header, the clients can pass their own value and
   circumvent, among other things, the IP-based rate limiting in the login form.
 * Management commands that need to be run during each version upgrade.
-  * `manage.py compress` – creates combined JS and CSS bundles and
+  * `manage.py compress` â€“ creates combined JS and CSS bundles and
      places them in the `static-collected` directory.
-  * `manage.py collectstatic` – collects static files in the `static-collected`
+  * `manage.py collectstatic` â€“ collects static files in the `static-collected`
      directory.
-  * `manage.py migrate` – applies any pending database schema changes
+  * `manage.py migrate` â€“ applies any pending database schema changes
      and data migrations.
 * Processes that need to be running constantly.
   * `manage.py runserver` is intended for development only.

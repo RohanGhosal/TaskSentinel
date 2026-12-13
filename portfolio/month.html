@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskSentinel | Task analytics</title>
+<style>
+.metrics {max-width:1040px;margin:28px auto 64px}
+.metrics header,.metrics .axis {display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.metrics header>div:first-child {margin-right:auto}
+.metrics h1,.metrics h2 {font-weight:600;letter-spacing:-.03em;margin:0 0 10px}
+.metrics h2 {font-size:21px}
+.metrics .numbers {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.metrics .numbers div,.metrics article {border:1px solid #8799ad55;border-radius:12px;padding:20px}
+.metrics .numbers strong {display:block;font-size:30px;margin-top:8px}
+.metrics article {margin-bottom:32px}
+.metrics article i {display:inline-block;background:#10877d;width:11px;height:11px;border-radius:3px}
+.metrics article i.failed {background:#db6246}
+.metrics svg {width:100%;display:block;margin-top:22px}
+.metrics .axis {font-size:12px}
+.metrics summary {cursor:pointer;display:list-item;font-weight:600;margin:15px 0}
+.metrics td:first-child {overflow-wrap:anywhere;min-width:160px}
+@media(max-width:700px){.metrics .numbers{grid-template-columns:repeat(2,1fr)}.metrics .numbers div{padding:12px}}
+
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#152f47;font:15px/1.5 system-ui,sans-serif}
+nav{background:#102d43;color:white}
+nav>div{display:flex;align-items:center;max-width:1040px;margin:auto;gap:10px;padding:18px 0}
+nav b{font-size:20px;letter-spacing:-.6px}
+nav a{color:white;margin-left:auto;text-decoration:none;font-size:14px}
+nav svg{width:32px}
+main,nav,footer{padding:0 5%}
+.metrics header h1{font-size:clamp(27px,4vw,36px);line-height:1.1}
+.metrics header p,.metrics article p,small,footer{color:#516478}
+.metrics header p{margin:0;font-size:14px}
+.metrics .numbers div,.metrics article,.table-responsive{background:white;box-shadow:0 3px 10px #17314d05}
+.metrics .numbers div{font-size:14px;color:#485f75}
+.metrics .numbers strong{color:#152f47;font-variant-numeric:tabular-nums}
+.metrics .numbers div:nth-child(2) strong{color:#087369}
+.metrics .numbers div:nth-child(3) strong{color:#bb4229}
+.metrics .numbers div:last-child strong{color:#926013}
+.metrics .table-responsive{overflow:auto;border:1px solid #8799ad55;border-radius:12px}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:14px;border-bottom:1px solid #e3e9ef;white-space:nowrap}
+th{background:#e9f0f5;font-size:13px}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+td:first-child{font-weight:600}
+small{display:inline-block;font-weight:400;line-height:1.5}
+tr:last-child td{border:0}
+.metrics details{overflow:auto}
+.metrics details summary{color:#0a6965}
+.picker{display:flex;gap:2px;background:#e4ebf2;padding:4px;border-radius:10px}
+header a{font-weight:600;color:#304e67;font-size:14px;text-decoration:none;padding:8px 13px;border-radius:7px}
+a[aria-current]{background:white;box-shadow:0 1px 3px #132d4630}
+.download{background:#087369;color:white;padding:12px 16px}
+a:hover{text-decoration:underline}
+.note{color:#4d6176;font-size:14px}
+footer{max-width:1160px;margin:24px auto;font-size:13px}
+footer a{color:#087369}
+@media(max-width:560px){.metrics .numbers div{font-size:13px}.metrics article{padding:14px}header a{padding:8px}.metrics header{gap:8px}.download{padding:12px 10px}th,td{padding:10px}}
+</style>
+</head>
+<body>
+<nav><div>
+<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="#55e1c4" stroke-width="3" stroke-linejoin="round" d="M0 17H7L12 5L19 27L24 17H32"/></svg>
+<b>TaskSentinel</b><a href="https://github.com/RohanGhosal/TaskSentinel">GitHub &#8599;</a>
+</div></nav>
+<main><section class="metrics">
+<header>
+<div><h1>Task analytics</h1><p>Simulated runs &middot; 14 Nov 2026 - 13 Dec 2026, 17:20 UTC</p></div>
+<div class="picker">
+<a href="index.html" >7 days</a>
+<a href="month.html" aria-current="page">30 days</a>
+</div>
+<a class="download" download href="TaskSentinel-30d.pdf">Download PDF</a>
+</header>
+  <div class="numbers">
+    <div>Success rate<strong>93.4%</strong></div>
+    <div>Successful runs<strong>409</strong></div>
+    <div>Failed runs<strong>29</strong></div>
+    <div>Slow successes<strong>1</strong></div>
+  </div>
+  <article>
+    <h2>Daily completions</h2>
+    <p><i></i> Successful &nbsp; <i class="failed"></i> Failed &nbsp; &middot; &nbsp; Peak 18 per day</p>
+    
+    <svg viewBox="0 0 600 130" role="img" aria-label="Daily completion counts. See daily breakdown below.">
+      <path d="M0 4H600 M0 64H600 M0 124H600" stroke="currentColor" opacity=".16"/>
+      
+      <g><title>2026-11-14 &middot; 14 successful, 1 failed</title>
+        <rect x="0" y="31" width="16" height="93" fill="#10877d"/>
+        <rect x="0" y="24" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-15 &middot; 17 successful, 1 failed</title>
+        <rect x="20" y="11" width="16" height="113" fill="#10877d"/>
+        <rect x="20" y="4" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-16 &middot; 15 successful, 1 failed</title>
+        <rect x="40" y="24" width="16" height="100" fill="#10877d"/>
+        <rect x="40" y="17" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-17 &middot; 13 successful, 1 failed</title>
+        <rect x="60" y="37" width="16" height="87" fill="#10877d"/>
+        <rect x="60" y="30" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-18 &middot; 11 successful, 1 failed</title>
+        <rect x="80" y="51" width="16" height="73" fill="#10877d"/>
+        <rect x="80" y="44" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-19 &middot; 14 successful, 1 failed</title>
+        <rect x="100" y="31" width="16" height="93" fill="#10877d"/>
+        <rect x="100" y="24" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-20 &middot; 17 successful, 1 failed</title>
+        <rect x="120" y="11" width="16" height="113" fill="#10877d"/>
+        <rect x="120" y="4" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-21 &middot; 15 successful, 1 failed</title>
+        <rect x="140" y="24" width="16" height="100" fill="#10877d"/>
+        <rect x="140" y="17" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-22 &middot; 13 successful, 1 failed</title>
+        <rect x="160" y="37" width="16" height="87" fill="#10877d"/>
+        <rect x="160" y="30" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-23 &middot; 11 successful, 1 failed</title>
+        <rect x="180" y="51" width="16" height="73" fill="#10877d"/>
+        <rect x="180" y="44" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-24 &middot; 14 successful, 1 failed</title>
+        <rect x="200" y="31" width="16" height="93" fill="#10877d"/>
+        <rect x="200" y="24" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-25 &middot; 17 successful, 1 failed</title>
+        <rect x="220" y="11" width="16" height="113" fill="#10877d"/>
+        <rect x="220" y="4" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-26 &middot; 15 successful, 1 failed</title>
+        <rect x="240" y="24" width="16" height="100" fill="#10877d"/>
+        <rect x="240" y="17" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-27 &middot; 13 successful, 1 failed</title>
+        <rect x="260" y="37" width="16" height="87" fill="#10877d"/>
+        <rect x="260" y="30" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-28 &middot; 11 successful, 1 failed</title>
+        <rect x="280" y="51" width="16" height="73" fill="#10877d"/>
+        <rect x="280" y="44" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-29 &middot; 14 successful, 1 failed</title>
+        <rect x="300" y="31" width="16" height="93" fill="#10877d"/>
+        <rect x="300" y="24" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-11-30 &middot; 17 successful, 1 failed</title>
+        <rect x="320" y="11" width="16" height="113" fill="#10877d"/>
+        <rect x="320" y="4" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-01 &middot; 15 successful, 1 failed</title>
+        <rect x="340" y="24" width="16" height="100" fill="#10877d"/>
+        <rect x="340" y="17" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-02 &middot; 13 successful, 1 failed</title>
+        <rect x="360" y="37" width="16" height="87" fill="#10877d"/>
+        <rect x="360" y="30" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-03 &middot; 11 successful, 1 failed</title>
+        <rect x="380" y="51" width="16" height="73" fill="#10877d"/>
+        <rect x="380" y="44" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-04 &middot; 14 successful, 1 failed</title>
+        <rect x="400" y="31" width="16" height="93" fill="#10877d"/>
+        <rect x="400" y="24" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-05 &middot; 17 successful, 1 failed</title>
+        <rect x="420" y="11" width="16" height="113" fill="#10877d"/>
+        <rect x="420" y="4" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-06 &middot; 15 successful, 1 failed</title>
+        <rect x="440" y="24" width="16" height="100" fill="#10877d"/>
+        <rect x="440" y="17" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-07 &middot; 13 successful, 1 failed</title>
+        <rect x="460" y="37" width="16" height="87" fill="#10877d"/>
+        <rect x="460" y="30" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-08 &middot; 11 successful, 1 failed</title>
+        <rect x="480" y="51" width="16" height="73" fill="#10877d"/>
+        <rect x="480" y="44" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-09 &middot; 14 successful, 1 failed</title>
+        <rect x="500" y="31" width="16" height="93" fill="#10877d"/>
+        <rect x="500" y="24" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-10 &middot; 17 successful, 1 failed</title>
+        <rect x="520" y="11" width="16" height="113" fill="#10877d"/>
+        <rect x="520" y="4" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-11 &middot; 15 successful, 1 failed</title>
+        <rect x="540" y="24" width="16" height="100" fill="#10877d"/>
+        <rect x="540" y="17" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-12 &middot; 13 successful, 1 failed</title>
+        <rect x="560" y="37" width="16" height="87" fill="#10877d"/>
+        <rect x="560" y="30" width="16" height="7" fill="#db6246"/>
+      </g>
+      
+      <g><title>2026-12-13 &middot; 0 successful, 0 failed</title>
+        <rect x="580" y="124" width="16" height="0" fill="#10877d"/>
+        <rect x="580" y="124" width="16" height="0" fill="#db6246"/>
+      </g>
+      
+    </svg>
+    <div class="axis"><span>2026-11-14</span><span>2026-12-13</span></div>
+    <details><summary>Daily breakdown</summary>
+    <table class="table"><tr><th>Date (UTC)</th><th>Successful</th><th>Failed</th></tr>
+    <tr><td>2026-11-14</td><td>14</td><td>1</td></tr><tr><td>2026-11-15</td><td>17</td><td>1</td></tr><tr><td>2026-11-16</td><td>15</td><td>1</td></tr><tr><td>2026-11-17</td><td>13</td><td>1</td></tr><tr><td>2026-11-18</td><td>11</td><td>1</td></tr><tr><td>2026-11-19</td><td>14</td><td>1</td></tr><tr><td>2026-11-20</td><td>17</td><td>1</td></tr><tr><td>2026-11-21</td><td>15</td><td>1</td></tr><tr><td>2026-11-22</td><td>13</td><td>1</td></tr><tr><td>2026-11-23</td><td>11</td><td>1</td></tr><tr><td>2026-11-24</td><td>14</td><td>1</td></tr><tr><td>2026-11-25</td><td>17</td><td>1</td></tr><tr><td>2026-11-26</td><td>15</td><td>1</td></tr><tr><td>2026-11-27</td><td>13</td><td>1</td></tr><tr><td>2026-11-28</td><td>11</td><td>1</td></tr><tr><td>2026-11-29</td><td>14</td><td>1</td></tr><tr><td>2026-11-30</td><td>17</td><td>1</td></tr><tr><td>2026-12-01</td><td>15</td><td>1</td></tr><tr><td>2026-12-02</td><td>13</td><td>1</td></tr><tr><td>2026-12-03</td><td>11</td><td>1</td></tr><tr><td>2026-12-04</td><td>14</td><td>1</td></tr><tr><td>2026-12-05</td><td>17</td><td>1</td></tr><tr><td>2026-12-06</td><td>15</td><td>1</td></tr><tr><td>2026-12-07</td><td>13</td><td>1</td></tr><tr><td>2026-12-08</td><td>11</td><td>1</td></tr><tr><td>2026-12-09</td><td>14</td><td>1</td></tr><tr><td>2026-12-10</td><td>17</td><td>1</td></tr><tr><td>2026-12-11</td><td>15</td><td>1</td></tr><tr><td>2026-12-12</td><td>13</td><td>1</td></tr><tr><td>2026-12-13</td><td>0</td><td>0</td></tr>
+    </table></details>
+    
+  </article>
+  <h2>Performance by check</h2>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Check</th><th>Successful</th><th>Failed</th><th>Success rate</th><th>Median runtime</th><th>Slow successes</th></tr></thead>
+    <tbody><tr><td>Backup verification<br><small>Latest slow run &middot; 46.00s vs 9.00s typical, 12 Dec 03:00 UTC</small></td>
+    <td>138</td><td>9</td><td>93.9%</td><td>9.00s</td><td>1</td></tr>
+    <tr><td>Sales report</td>
+    <td>136</td><td>10</td><td>93.2%</td><td>17.00s</td><td>0</td></tr>
+    <tr><td>Inventory sync</td>
+    <td>135</td><td>10</td><td>93.1%</td><td>25.00s</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <p>Only retained success and failure pings count. Missed deadlines without a ping are excluded.</p>
+  <details><summary>How are slow runs detected?</summary>
+  <p>Send a start ping and a completion ping to measure runtime. The median includes timed failures.
+  After five timed successes in this period, each new success is compared with up to 20 previous successes for that check.
+  It is flagged if it exceeds their median by more than the largest of 1 second, 50% of the median or 4.5 median absolute deviations.</p></details>
+
+</section></main>
+<footer>TaskSentinel builds on <a href="https://github.com/healthchecks/healthchecks">Healthchecks</a>. <a href="https://github.com/RohanGhosal/TaskSentinel/blob/my-demo/LICENSE">License and credits</a></footer>
+</body>
+</html>
