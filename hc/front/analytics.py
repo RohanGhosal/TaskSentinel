@@ -3,6 +3,8 @@ from collections import deque
 from datetime import timedelta, timezone
 from statistics import median
 
+from django.conf import settings
+from django.http import Http404
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import render
@@ -102,8 +104,17 @@ def summarize(project, days, sample=False):
 @login_required
 def analytics(request, code):
     project, rw = _get_project_for_user(request, code)
+    return dashboard(request, project, rw, request.GET.get("sample") == "1")
+
+
+def demo(request):
+    if not settings.PUBLIC_DEMO:
+        raise Http404
+    return dashboard(request, None, False, True)
+
+
+def dashboard(request, project, rw, sample):
     days = 30 if request.GET.get("days") == "30" else 7
-    sample = request.GET.get("sample") == "1"
     data = summarize(project, days, sample)
     if request.GET.get("format") == "pdf":
         from .report import build_pdf

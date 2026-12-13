@@ -385,7 +385,7 @@ def _get_project_summary(profile: Profile) -> dict[UUID, ProjectStatus]:
 
 def index(request: HttpRequest) -> HttpResponse:
     if not request.user.is_authenticated:
-        return redirect("hc-login")
+        return redirect("ts-demo" if settings.PUBLIC_DEMO else "hc-login")
 
     # We now know user is logged, tell the type checker request.profile exists-
     request = cast(AuthenticatedHttpRequest, request)

@@ -264,7 +264,12 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.ScryptPasswordHasher",
 ]
 
-SITE_ROOT = os.getenv("SITE_ROOT", "http://localhost:8000").removesuffix("/")
+PUBLIC_DEMO = envbool("PUBLIC_DEMO", "False")
+SITE_ROOT = os.getenv("SITE_ROOT", os.getenv("RENDER_EXTERNAL_URL", "http://localhost:8000")).removesuffix("/")
+if os.getenv("RENDER_EXTERNAL_URL"):
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SITE_NAME = os.getenv("SITE_NAME", "Mychecks")
 SITE_LOGO_URL = os.getenv("SITE_LOGO_URL")
 MASTER_BADGE_LABEL = os.getenv("MASTER_BADGE_LABEL", SITE_NAME)

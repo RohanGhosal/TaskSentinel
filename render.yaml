@@ -1,0 +1,54 @@
+services:
+  - type: web
+    name: tasksentinel
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: my-demo
+    dockerfilePath: ./docker/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SITE_NAME
+        value: TaskSentinel
+      - key: PUBLIC_DEMO
+        value: "True"
+      - key: DEBUG
+        value: "False"
+      - key: REGISTRATION_OPEN
+        value: "False"
+      - key: GUNICORN_WORKERS
+        value: "1"
+      - key: GUNICORN_PORT
+        value: "10000"
+      - key: GUNICORN_DISABLE_LOGGING
+        value: "1"
+      - key: DB
+        value: postgres
+      - key: DB_HOST
+        fromDatabase:
+          name: tasksentinel-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: tasksentinel-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: tasksentinel-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: tasksentinel-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: tasksentinel-db
+          property: password
+databases:
+  - name: tasksentinel-db
+    region: singapore
+    plan: free
+    ipAllowList: []

@@ -1,6 +1,6 @@
 {% extends "base_project.html" %}
 {% load static %}
-{% block title %}Analytics | {{ project }}{% endblock %}
+{% block title %}Analytics | {{ project|default:site_name }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'css/analytics.css' %}">{% endblock %}
 {% block content %}
 <section class="metrics">
@@ -12,7 +12,9 @@
     </div>
     <a class="btn btn-primary" href="?sample={{ sample|yesno:'1,0' }}&amp;days={{ days }}&amp;format=pdf">Download PDF</a>
   </header>
-  {% if sample %}
+  {% if not project %}
+  <p class="alert alert-info">TaskSentinel demo &middot; All runs are simulated. <a href="https://github.com/RohanGhosal/TaskSentinel">View source on GitHub</a></p>
+  {% elif sample %}
   <p class="alert alert-info">Sample data only. These simulated runs leave your project unchanged. <a href="?days={{ days }}">Show my data</a></p>
   {% else %}
   <p><a href="?days={{ days }}&amp;sample=1">Explore sample data with a slow run</a></p>

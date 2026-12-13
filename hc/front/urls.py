@@ -51,6 +51,7 @@ project_urls = [
 # /
 urlpatterns = [
     path("", views.index, name="hc-index"),
+    path("demo/", analytics.demo, name="ts-demo"),
     path("tv/", views.dashboard, name="hc-dashboard"),
     path("checks/cron_preview/", views.cron_preview),
     path("checks/oncalendar_preview/", views.oncalendar_preview),

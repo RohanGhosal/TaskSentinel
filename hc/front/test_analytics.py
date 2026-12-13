@@ -50,3 +50,15 @@ class AnalyticsTests(BaseTestCase):
         before = Ping.objects.count()
         self.assertContains(self.client.get(self.url+"?sample=1"), "46.00s vs")
         self.assertEqual(before, Ping.objects.count())
+
+    def test_public_demo_is_opt_in_and_isolated(self):
+        self.client.logout()
+        Check.objects.create(project=self.project, name="Private backup")
+        self.assertEqual(self.client.get("/demo/").status_code, 404)
+        with self.settings(PUBLIC_DEMO=True):
+            self.assertRedirects(self.client.get("/"), "/demo/")
+            response = self.client.get("/demo/?sample=0&days=30")
+            self.assertContains(response, "46.00s vs")
+            self.assertNotContains(response, "Private backup")
+            self.assertEqual(self.client.get(self.url).status_code, 302)
+            self.assertTrue(self.client.get("/demo/?format=pdf").content.startswith(b"%PDF"))
